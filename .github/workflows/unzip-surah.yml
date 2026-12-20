@@ -1,0 +1,20 @@
+name: Unzip surah SEO pages
+on:
+  push:
+    paths: ['surah-pages.zip']
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -o surah-pages.zip
+          rm surah-pages.zip
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add surah
+          git rm --cached surah-pages.zip || true
+          git commit -m "SEO: add 114 surah landing pages" || echo "nothing"
+          git push
