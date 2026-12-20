@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark" />
 <meta name="description" content="Quran Manzar — poora Quran shabd-dar-shabd: har Arabic shabd ka English matlab, Hindi tarjuma English aksharon me, tilawat aur ayat ke manzar ke saath." />
 <link rel="icon" href="data:," />
-<title>Quran Manzar — Video Demo</title>
+<title>Quran Manzar</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:ital,wght@0,400;0,700;1,400&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -1050,38 +1050,118 @@ CATEGORY_KEYWORDS.push(
   ["earth", ["degrees","darje","martabe"]],
   ["dua", ["sincere advisors","naseehat","khair khwah"]]
 );
-/* Har manzar ke nature videos (bina chehre ke) — ayat ke seed se variant badalta hai,
-   taaki lagataar ayaton par ek hi clip na dohraaye. */
+/* Har manzar ke nature videos (bina chehre ke) — seedha public CDN (Coverr/Mixkit)
+   se chalte hain, taaki yehi file kisi bhi website/host par rakho to har ayat ka
+   video wahi se load ho jaye. Ayat ke seed se variant badalta hai, taaki lagataar
+   ayaton par ek hi clip na dohraaye. Neeche 720p link hai; chhoti strip par
+   videoForScene usi ko 360p me badal deta hai (data bachta hai). */
 var VIDEO_SOURCES = {
-  jannah:["jannah-1","jannah-2"], rahmah:["rahmah-1","rahmah-2"], rain:["rain-1","rain-2"],
-  night:["night-1","night-2"], day:["day-1","day-2"], creation:["creation-1","creation-2"],
-  guidance:["guidance-1","guidance-2"], forgiveness:["forgiveness-1","forgiveness-2"],
-  warning:["warning-1","warning-2"], prayer:["prayer-1","prayer-2"], sea:["sea-1","sea-2"],
-  parting:["parting-1","parting-2"], desert:["desert-1","desert-2"], mountain:["mountain-1","mountain-2"],
-  cave:["cave-1"], oasis:["oasis-1","oasis-2"], harvest:["harvest-1","harvest-2"],
-  lamp:["lamp-1","lamp-2"], deepsea:["deepsea-1","deepsea-2"], storm:["storm-1","storm-2"],
-  revival:["revival-1","revival-2"], balance:["balance-1","balance-2"], home:["home-1","home-2"],
-  meadow:["meadow-1","meadow-2"], book:["book-1","book-2"], crescent:["crescent-1","crescent-2"],
-  sacred:["sacred-1","sacred-2"], trial:["trial-1","trial-2"], resurrection:["resurrection-1","resurrection-2"],
-  heart:["heart-1","heart-2"], descent:["descent-1","descent-2"], dua:["dua-1","dua-2"],
-  unity:["unity-1","unity-2"], fire:["fire-1","fire-2"], iron:["iron-1","iron-2"],
-  river:["river-1","river-2"], sky:["sky-1","sky-2"], earth:["earth-1","earth-2"],
-  wind:["wind-1","wind-2"], orchard:["orchard-1","orchard-2"], animals:["animals-1","animals-2"],
-  moon:["moon-1","moon-2"], darkness:["darkness-1","darkness-2"], dawn:["dawn-1","dawn-2"],
-  waterfall:["waterfall-1","waterfall-2"]
+  jannah:["https://cdn.coverr.co/videos/coverr-beautiful-fountain-in-a-park-2721/720p.mp4",
+    "https://cdn.coverr.co/videos/coverr-flower-alley-in-a-botanical-garden-1701/720p.mp4"],
+  rahmah:["https://cdn.coverr.co/videos/coverr-sunlight-shining-through-green-leaves-3256/720p.mp4",
+    "https://cdn.coverr.co/videos/coverr-trees-with-green-leaves-in-the-park-1669/720p.mp4"],
+  rain:["https://assets.mixkit.co/videos/6806/6806-720.mp4",
+    "https://assets.mixkit.co/videos/18312/18312-720.mp4"],
+  night:["https://assets.mixkit.co/videos/46119/46119-720.mp4",
+    "https://assets.mixkit.co/videos/39770/39770-720.mp4"],
+  day:["https://cdn.coverr.co/videos/coverr-sunrise-on-the-beach-9704/720p.mp4",
+    "https://cdn.coverr.co/videos/coverr-sun-shining-over-the-ocean-2178/720p.mp4"],
+  creation:["https://assets.mixkit.co/videos/14145/14145-720.mp4",
+    "https://assets.mixkit.co/videos/19636/19636-720.mp4"],
+  guidance:["https://cdn.coverr.co/videos/coverr-footpath-in-the-rainforest-9968/720p.mp4",
+    "https://cdn.coverr.co/videos/coverr-pathway-in-the-woods-7854/720p.mp4"],
+  forgiveness:["https://cdn.coverr.co/videos/coverr-serenity-in-the-skies/720p.mp4",
+    "https://cdn.coverr.co/videos/coverr-sun-shining-on-the-seawater-7420/720p.mp4"],
+  warning:["https://assets.mixkit.co/videos/47948/47948-720.mp4",
+    "https://cdn.coverr.co/videos/coverr-stormy-sea-waves-crashing-on-pier/720p.mp4"],
+  prayer:["https://cdn.coverr.co/videos/coverr-a-mosque-at-night-8927/720p.mp4",
+    "https://cdn.coverr.co/videos/coverr-mosque-in-turkey-6839/720p.mp4"],
+  sea:["https://cdn.coverr.co/videos/coverr-calm-waves-in-an-ocean-gulf-4513/720p.mp4",
+    "https://cdn.coverr.co/videos/coverr-foamy-waves-4873/720p.mp4"],
+  parting:["https://cdn.coverr.co/videos/coverr-drone-footage-of-waves-at-a-beach-5600/720p.mp4",
+    "https://cdn.coverr.co/videos/coverr-large-ocean-wave-5169/720p.mp4"],
+  desert:["https://assets.mixkit.co/videos/4149/4149-720.mp4",
+    "https://cdn.coverr.co/videos/coverr-golden-dunes-4546/720p.mp4"],
+  mountain:["https://cdn.coverr.co/videos/coverr-mountain-tops-734/720p.mp4",
+    "https://cdn.coverr.co/videos/coverr-rocky-mountains-partially-covered-by-snow-9754/720p.mp4"],
+  cave:["https://assets.mixkit.co/videos/47722/47722-720.mp4",
+    "https://assets.mixkit.co/videos/9921/9921-720.mp4"],
+  oasis:["https://cdn.coverr.co/videos/coverr-palm-tree-landscape-3016/720p.mp4",
+    "https://cdn.coverr.co/videos/coverr-palm-trees-at-twilight-8442/720p.mp4"],
+  harvest:["https://assets.mixkit.co/videos/17120/17120-720.mp4",
+    "https://assets.mixkit.co/videos/17547/17547-720.mp4"],
+  lamp:["https://assets.mixkit.co/videos/22167/22167-720.mp4",
+    "https://assets.mixkit.co/videos/21114/21114-720.mp4"],
+  deepsea:["https://assets.mixkit.co/videos/44868/44868-720.mp4",
+    "https://assets.mixkit.co/videos/4291/4291-720.mp4"],
+  storm:["https://assets.mixkit.co/videos/47947/47947-720.mp4",
+    "https://assets.mixkit.co/videos/47698/47698-720.mp4"],
+  revival:["https://assets.mixkit.co/videos/46091/46091-720.mp4",
+    "https://assets.mixkit.co/videos/45360/45360-720.mp4"],
+  balance:["https://cdn.coverr.co/videos/coverr-zen-oasis-5040/720p.mp4",
+    "https://cdn.coverr.co/videos/coverr-calm-waves-on-a-rocky-sea-gulf-4514/720p.mp4"],
+  home:["https://cdn.coverr.co/videos/coverr-villas-by-the-beach-1963/720p.mp4",
+    "https://cdn.coverr.co/videos/coverr-backyard-scene-in-autumn-4760/720p.mp4"],
+  meadow:["https://cdn.coverr.co/videos/coverr-meadow-at-sunset-2723/720p.mp4",
+    "https://assets.mixkit.co/videos/44950/44950-720.mp4"],
+  book:["https://assets.mixkit.co/videos/25185/25185-720.mp4",
+    "https://assets.mixkit.co/videos/21588/21588-720.mp4"],
+  crescent:["https://assets.mixkit.co/videos/21146/21146-720.mp4",
+    "https://assets.mixkit.co/videos/45583/45583-720.mp4"],
+  sacred:["https://assets.mixkit.co/videos/9595/9595-720.mp4",
+    "https://assets.mixkit.co/videos/15694/15694-720.mp4"],
+  trial:["https://cdn.coverr.co/videos/coverr-edge-of-a-rocky-mountain-7100/720p.mp4",
+    "https://cdn.coverr.co/videos/coverr-a-trail-in-the-mountains-8373/720p.mp4"],
+  resurrection:["https://cdn.coverr.co/videos/coverr-soaring-above-the-clouds-and-mountains/720p.mp4",
+    "https://cdn.coverr.co/videos/coverr-a-hill-over-the-clouds-7754/720p.mp4"],
+  heart:["https://cdn.coverr.co/videos/coverr-sunset-by-the-lake-421/720p.mp4",
+    "https://cdn.coverr.co/videos/coverr-evening-by-the-lake-6142/720p.mp4"],
+  descent:["https://cdn.coverr.co/videos/coverr-sun-rays-coming-through-the-branches-1767/720p.mp4",
+    "https://cdn.coverr.co/videos/coverr-rays-of-the-sun-shining-through-a-leaf-3991/720p.mp4"],
+  dua:["https://cdn.coverr.co/videos/coverr-mosque-at-night-6699/720p.mp4",
+    "https://assets.mixkit.co/videos/17255/17255-720.mp4"],
+  unity:["https://cdn.coverr.co/videos/coverr-flock-of-birds-in-the-sky-5742/720p.mp4",
+    "https://cdn.coverr.co/videos/coverr-birds-in-the-sky-219/720p.mp4"],
+  fire:["https://assets.mixkit.co/videos/52284/52284-720.mp4",
+    "https://assets.mixkit.co/videos/45676/45676-720.mp4"],
+  iron:["https://cdn.coverr.co/videos/coverr-welding-metal-6568/720p.mp4",
+    "https://cdn.coverr.co/videos/coverr-angle-grinder-on-metal-2073/720p.mp4"],
+  river:["https://cdn.coverr.co/videos/coverr-river-surrounded-by-mountains-425/720p.mp4",
+    "https://cdn.coverr.co/videos/coverr-shack-above-the-river-379/720p.mp4"],
+  sky:["https://cdn.coverr.co/videos/coverr-timelapse-of-clouds-8883/720p.mp4",
+    "https://cdn.coverr.co/videos/coverr-cloud-timelapse-8383/720p.mp4"],
+  earth:["https://assets.mixkit.co/videos/29351/29351-720.mp4",
+    "https://assets.mixkit.co/videos/45033/45033-720.mp4"],
+  wind:["https://cdn.coverr.co/videos/coverr-grass-in-the-wind-9118/720p.mp4",
+    "https://cdn.coverr.co/videos/coverr-plants-blowing-in-the-wind-2875/720p.mp4"],
+  orchard:["https://assets.mixkit.co/videos/25402/25402-720.mp4",
+    "https://assets.mixkit.co/videos/22195/22195-720.mp4"],
+  animals:["https://cdn.coverr.co/videos/coverr-pelicans-flying-2856/720p.mp4",
+    "https://cdn.coverr.co/videos/coverr-seagulls-flying-around-5656/720p.mp4"],
+  moon:["https://assets.mixkit.co/videos/48025/48025-720.mp4",
+    "https://assets.mixkit.co/videos/9603/9603-720.mp4"],
+  darkness:["https://cdn.coverr.co/videos/coverr-dark-forest-1109/720p.mp4",
+    "https://cdn.coverr.co/videos/coverr-foamy-ocean-waves-at-night-2122/720p.mp4"],
+  dawn:["https://cdn.coverr.co/videos/coverr-beautiful-valley-at-golden-hour-3055/720p.mp4",
+    "https://cdn.coverr.co/videos/coverr-misty-mountains-in-sao-vicente-portugal-3617/720p.mp4"],
+  waterfall:["https://cdn.coverr.co/videos/coverr-waterfall-in-a-rainforest-8763/720p.mp4",
+    "https://cdn.coverr.co/videos/coverr-waterfall-near-a-rainbow-9900/720p.mp4"]
 };
-function videoForScene(category, seed, variant){
+function videoForScene(category, seed, variant, quality){
   var list = VIDEO_SOURCES[category] || VIDEO_SOURCES.rahmah;
   var idx = (variant===null || variant===undefined) ? Math.abs(seed||0) % list.length
             : Math.abs(variant) % list.length;
-  var name = list[idx];
-  return "assets/videos/" + name + ".mp4";
+  var url = list[idx];
+  if(quality === 360) url = url.replace('/720p.mp4','/360p.mp4').replace('-720.mp4','-360.mp4');
+  return url;
 }
 function sceneVideoHtml(category, seed, cls, variant){
   var meta = SCENE_META[category] || SCENE_META.rahmah;
+  /* Full-screen manzar (bg) 720p, ayat ke saath wali chhoti strip 360p. */
+  var quality = (cls === 'bg') ? 720 : 360;
   return '<video class="'+(cls||'scene-video')+'" data-scene-video muted loop playsinline '+
     'preload="none" aria-hidden="true" style="background:'+meta.grad+'" '+
-    'src="'+videoForScene(category, seed, variant)+'"></video>';
+    'src="'+videoForScene(category, seed, variant, quality)+'"></video>';
 }
 var sceneVideoObserver = ('IntersectionObserver' in window) ? new IntersectionObserver(function(entries){
   entries.forEach(function(e){
@@ -1097,6 +1177,13 @@ function observeSceneVideos(root){
   root.querySelectorAll('video[data-scene-video]').forEach(function(v){
     if(v.getAttribute('data-observed')) return;
     v.setAttribute('data-observed','1');
+    v.addEventListener('error', function(){
+      if(v.getAttribute('data-fallback')) return;
+      v.setAttribute('data-fallback','1');
+      var q = (v.getAttribute('src')||'').indexOf('360') !== -1 ? 360 : 720;
+      v.src = videoForScene('rahmah', 0, 0, q);
+      var pr = v.play(); if(pr && pr.catch) pr.catch(function(){});
+    });
     if(sceneVideoObserver) sceneVideoObserver.observe(v);
     else { var pr=v.play(); if(pr&&pr.catch)pr.catch(function(){}); }
   });
@@ -1949,7 +2036,7 @@ function headerHtml(current){
     '<button type="button" class="brand" data-nav="home" aria-label="Quran Manzar homepage par jao">'+
       '<span class="brand-badge">'+icon('book',22)+'</span>'+
       '<span><span class="brand-name gold-text">Quran Manzar</span>'+
-      '<span class="brand-sub">Video Demo · ayat ke matlab jaisa nature video · Hindi tarjuma English aksharon me</span></span>'+
+      '<span class="brand-sub">Ayat ke matlab jaisa nature video · Hindi tarjuma English aksharon me</span></span>'+
     '</button>'+
     '<nav class="main" aria-label="Website menu">'+navHtml+'</nav>'+
     '<div class="header-actions">'+
@@ -2452,7 +2539,7 @@ function bindFeatures(){
 var dailyState = {verse:null, surah:0, ayah:0, meta:null, step:-1, timer:null, error:false};
 function renderHome(){
   state.route = {name:'home'};
-  document.title = 'Quran Manzar — Video Demo';
+  document.title = 'Quran Manzar';
   var ref = dailyRef(); dailyState.surah = ref[0]; dailyState.ayah = ref[1];
   var lastMeta = surahMeta(state.lastRead.surah);
   var continueLabel = 'Padhna jaari rakho — '+(lastMeta?lastMeta.name:'Al-Fatihah')+' '+state.lastRead.surah+':'+state.lastRead.ayah;
