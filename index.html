@@ -3613,5 +3613,55 @@ loadSurahs().then(function(){
   }
 }).catch(function(){ /* baked fehrist pehle se screen par hai */ });
 </script>
+<!-- Quran Manzar Support Us (v1.7) -->
+<script>
+(function(){
+  var UPI='misbahur4@ptaxis';
+  function upiUrl(amt){return 'upi://pay?pa='+UPI+'&pn=Quran%20Manzar&am='+amt+'&cu=INR&tn=Quran%20Manzar%20Support';}
+  function openSupport(){
+    if(document.getElementById('qm-support-modal'))return;
+    var ov=document.createElement('div');ov.id='qm-support-modal';
+    ov.setAttribute('style','position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:1rem');
+    var amounts=[51,101,251,501].map(function(a){
+      return '<a href="'+upiUrl(a)+'" style="flex:1;text-align:center;background:linear-gradient(180deg,#f0d27a,#d4af37);color:#1a1405;font-weight:800;padding:.7rem .3rem;border-radius:.7rem;text-decoration:none">₹'+a+'</a>';
+    }).join('');
+    ov.innerHTML='<div role="dialog" aria-label="Support Us" style="background:#0a3d2e;color:#faf3dc;max-width:26rem;width:100%;border:1px solid rgba(212,175,55,.6);border-radius:1rem;padding:1.25rem;box-shadow:0 12px 40px rgba(0,0,0,.5)">'
+      +'<h2 style="margin:0 0 .5rem;color:#d4af37;font-size:1.3rem">❤️ Support Us / Donate Karo</h2>'
+      +'<p style="margin:0 0 1rem;line-height:1.55">Ye app aur website bilkul free hai aur hamesha free rahegi. Agar aapko Quran Manzar pasand aaya aur aap support karna chaaho, to apni marzi se chhota sa donate kar sakte ho. Jazakumullah khairan!</p>'
+      +'<div style="display:flex;gap:.5rem;flex-wrap:wrap">'+amounts+'</div>'
+      +'<div style="display:flex;gap:.5rem;margin-top:.75rem"><input id="qm-support-amt" type="number" min="1" inputmode="numeric" placeholder="Apna amount (₹)" style="flex:1;padding:.65rem;border-radius:.7rem;border:1px solid rgba(212,175,55,.6);background:#06231c;color:#faf3dc">'
+      +'<button type="button" id="qm-support-go" style="background:#d4af37;color:#1a1405;font-weight:800;border:0;padding:.65rem .9rem;border-radius:.7rem;cursor:pointer">Donate</button></div>'
+      +'<p style="margin:1rem 0 .4rem;font-size:.9rem">UPI ID: <strong>'+UPI+'</strong></p>'
+      +'<div style="display:flex;gap:.5rem"><button type="button" id="qm-support-copy" style="flex:1;background:transparent;color:#faf3dc;border:1px solid rgba(212,175,55,.7);padding:.6rem;border-radius:.7rem;cursor:pointer">UPI ID Copy Karo</button>'
+      +'<button type="button" id="qm-support-close" style="flex:1;background:transparent;color:#faf3dc;border:1px solid rgba(255,255,255,.35);padding:.6rem;border-radius:.7rem;cursor:pointer">Band Karo</button></div></div>';
+    document.body.appendChild(ov);
+    ov.addEventListener('click',function(e){if(e.target===ov)ov.remove();});
+    document.getElementById('qm-support-close').onclick=function(){ov.remove();};
+    document.getElementById('qm-support-copy').onclick=function(){
+      var done=function(){var b=document.getElementById('qm-support-copy');if(b)b.textContent='Copy ho gayi ✓';};
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(UPI).then(done,done);}
+      else{var t=document.createElement('textarea');t.value=UPI;document.body.appendChild(t);t.select();try{document.execCommand('copy');}catch(e){}t.remove();done();}
+    };
+    document.getElementById('qm-support-go').onclick=function(){
+      var v=parseInt(document.getElementById('qm-support-amt').value,10);
+      if(v>0)window.location.href=upiUrl(v);
+    };
+  }
+  window.QuranManzarSupport=openSupport;
+  function addButton(){
+    var host=document.querySelector('.header-actions');
+    if(!host||host.querySelector('[data-qm-support]'))return;
+    var b=document.createElement('button');
+    b.type='button';b.setAttribute('data-qm-support','1');
+    b.textContent='❤️ Support';
+    b.setAttribute('aria-label','Support Us — donate karo');
+    b.setAttribute('style','background:linear-gradient(180deg,#f0d27a,#d4af37);color:#1a1405;font-weight:800;border:0;padding:.5rem .8rem;border-radius:999px;cursor:pointer;font-size:.85rem');
+    b.onclick=openSupport;
+    host.insertBefore(b,host.firstChild);
+  }
+  addButton();
+  if(window.MutationObserver){new MutationObserver(addButton).observe(document.documentElement,{childList:true,subtree:true});}
+})();
+</script>
 </body>
 </html>
