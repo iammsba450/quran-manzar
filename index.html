@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark" />
 <meta name="description" content="Quran Manzar — poora Quran shabd-dar-shabd: har Arabic shabd ka English matlab, Hindi tarjuma English aksharon me, tilawat aur ayat ke manzar ke saath." />
 <link rel="icon" href="data:," />
-<title>Quran Manzar — Quran, shabd-dar-shabd</title>
+<title>Quran Manzar — Video Demo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:ital,wght@0,400;0,700;1,400&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -321,7 +321,8 @@ aside.ayah-index .lbl{margin:.75rem 0 0;font-size:.7rem;font-weight:700;letter-s
 .overlay-in{position:relative;height:100%;display:flex;flex-direction:column;
   padding:1rem;padding-bottom:calc(1rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 .overlay-top{display:flex;align-items:center;gap:.5rem;flex-wrap:nowrap}
-.overlay-top .scene-chip{max-width:38vw;white-space:nowrap;text-overflow:ellipsis}
+.overlay-top .scene-chip{max-width:46vw;white-space:nowrap;text-overflow:ellipsis}
+@media(max-width:560px){.scene-chip .matched{display:none}}
 .overlay-top .pill-gold{white-space:nowrap;flex-shrink:0}
 .overlay-top .icon-btn{flex-shrink:0}
 .overlay-top .sp{flex:1}
@@ -362,6 +363,70 @@ input[type=range]{flex:1;height:2.5rem;accent-color:var(--accent)}
 .bookmark-row{margin-top:2rem}
 .bookmark-row h2{display:flex;align-items:center;gap:.5rem;font-size:1.1rem;margin:0 0 .75rem}
 .bookmark-row h2 svg{color:var(--gold)}
+
+/* ===== video demo: manzar video + naye features ===== */
+.scene-strip video,.scene-video{display:block;width:100%;height:8.5rem;object-fit:cover;background:#04150f}
+.scene-strip .cap{z-index:2}
+.overlay video.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.feature-grid{display:grid;gap:1rem;margin-top:1rem}
+@media(min-width:900px){.feature-grid{grid-template-columns:1fr 1fr}}
+.feature-card{border-radius:1.5rem;background:var(--surface);border:1px solid var(--border);
+  padding:1.25rem;scroll-margin-top:9rem;box-shadow:0 18px 44px rgba(0,0,0,.28)}
+.feature-card h2{margin:0;font-size:1.25rem;display:flex;align-items:center;gap:.5rem}
+.feature-card h2 svg{color:var(--gold)}
+.feature-lede{margin:.45rem 0 0;color:var(--dim);line-height:1.55}
+.mood-grid{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;margin-top:1rem}
+.mood-btn{border-radius:1.1rem;border:1px solid var(--border);background:var(--surface-2);
+  padding:.9rem .8rem;text-align:left;min-height:4.2rem}
+.mood-btn b{display:block;font-size:1rem}
+.mood-btn span{display:block;margin-top:.15rem;font-size:.8rem;color:var(--dim);line-height:1.35}
+.mood-btn.on{border-color:var(--gold);background:var(--gold-soft);box-shadow:0 0 0 1px var(--gold) inset}
+.verse-mini{margin-top:1rem;border-radius:1.25rem;overflow:hidden;border:1px solid var(--border);background:var(--hero-bg)}
+.verse-mini .scene-strip{margin:0;border-radius:0}
+.verse-mini .scene-strip video{height:10rem}
+.verse-mini-in{padding:1rem}
+.dil-baat{margin:0 0 .75rem;line-height:1.6;color:#f3dd9a;font-weight:600}
+.mini-cta{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:.9rem}
+.mini-cta .btn-gold,.mini-cta .btn-ghost{padding:.65rem 1.05rem;font-size:.9rem}
+.minute-card{margin-top:1rem;border-radius:1.5rem;overflow:hidden;border:1px solid rgba(212,175,55,.55);
+  background:linear-gradient(160deg,#04150f,#0b3226 60%,#123f2c);box-shadow:0 22px 54px rgba(0,0,0,.42)}
+.minute-card .scene-strip{margin:0;border-radius:0}
+.minute-card .scene-strip video{height:11rem}
+.minute-in{padding:1.1rem}
+.minute-lesson{margin:.85rem 0 0;padding:.85rem 1rem;border-radius:1rem;background:rgba(212,175,55,.12);
+  border:1px solid rgba(212,175,55,.35);line-height:1.65}
+.minute-lesson b{color:var(--gold)}
+.game-top{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1rem}
+.game-stat{border-radius:999px;background:var(--surface-2);border:1px solid var(--border);
+  padding:.45rem .9rem;font-weight:700;font-size:.9rem}
+.game-stat b{color:var(--gold)}
+.game-word{margin:1.1rem 0 0;text-align:center;font-size:3.4rem;line-height:1.5;color:var(--gold)}
+.game-tr{text-align:center;color:var(--dim);margin:.1rem 0 0;font-weight:600}
+.game-q{text-align:center;margin:.7rem 0 0;color:var(--dim)}
+.game-opts{display:grid;gap:.6rem;margin-top:1rem}
+@media(min-width:560px){.game-opts{grid-template-columns:1fr 1fr}}
+.game-opt{border-radius:1rem;border:1px solid var(--border);background:var(--surface-2);
+  padding:.85rem 1rem;text-align:left;font-weight:600;min-height:3.2rem}
+.game-opt.right{border-color:#2fbf8f;background:rgba(47,191,143,.18)}
+.game-opt.wrong{border-color:#e0655a;background:rgba(224,101,90,.16)}
+.game-opt:disabled{opacity:.85;cursor:default}
+.game-msg{min-height:1.6rem;margin:.85rem 0 0;text-align:center;font-weight:600;line-height:1.5}
+.sleep-opts{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:.8rem}
+.sleep-chip{border-radius:999px;border:1px solid var(--border);background:var(--surface-2);
+  padding:.6rem 1rem;font-weight:700;min-height:2.75rem}
+.sleep-chip.on{background:var(--gold);color:#022c22;border-color:var(--gold)}
+.sleep-label{margin:1.1rem 0 0;font-weight:700}
+#sleep-root{position:fixed;inset:0;z-index:120;background:#010403;color:#d8e8dc;display:none}
+#sleep-root.open{display:block}
+#sleep-root video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.16}
+.sleep-in{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:1.5rem;gap:.6rem}
+.sleep-clock{font-size:3.6rem;font-weight:800;color:#f3dd9a;line-height:1;font-variant-numeric:tabular-nums}
+.sleep-ref{color:#9db8ab;font-weight:600}
+.sleep-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;margin-top:1.2rem}
+.demo-pill{display:inline-flex;align-items:center;gap:.4rem;border-radius:999px;background:var(--gold);
+  color:#022c22;padding:.3rem .8rem;font-size:.75rem;font-weight:800}
+
 </style>
 </head>
 <body>
@@ -392,7 +457,9 @@ var ICONS = {
   headphones:'<path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>',
   repeat:'<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>',
   home:'<path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
-  sparkle:'<path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>'
+  sparkle:'<path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
+  heart:'<path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3.4 1-4.5 2.5C10.9 4 9.3 3 7.5 3A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/>',
+  moon:'<path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/>'
 };
 function icon(name,size){ size=size||18;
   return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[name]||'')+'</svg>';
@@ -845,6 +912,16 @@ var SCENE_META = {
   dua:{hi:"Dua ki pukaar",en:"Call of Dua",grad:"linear-gradient(135deg,#04150f,#0b4a34 55%,#ffe9a8)",say:"Tumne haath uthaye hain aur tumhari pukaar roshni ke zarroon ki tarah upar ja rahi hai."},
   unity:{hi:"Ekta ki rassi",en:"Bond of Unity",grad:"linear-gradient(135deg,#06231b,#14684e 55%,#f3dd9a)",say:"Bahut se haath ek hi mazboot rassi ko thaame hue hain — sab ek saath, ek dil."},
   fire:{hi:"Aag ka azaab",en:"Fire of Punishment",grad:"linear-gradient(135deg,#0d0202,#4a1405 55%,#ff9a4d)",say:"Door aag ki laptein uth rahi hain — ye manzar dil ko darata hai aur seedhe raste ki yaad dilata hai."},
+  waterfall:{hi:"Jharna aur hariyali",en:"Waterfall",grad:"linear-gradient(135deg,#04182e,#0b6b4f 55%,#b8e8d8)",say:"Unchai se paani gir raha hai, chaaron taraf hariyali aur thandi phuhaar hai."},
+  river:{hi:"Nadi ka kinara",en:"River",grad:"linear-gradient(135deg,#04182e,#0e4a63 55%,#7fd4c1)",say:"Nadi dheere-dheere beh rahi hai, kinare hare-bhare hain aur paani ki awaaz sukoon de rahi hai."},
+  sky:{hi:"Aasman aur baadal",en:"Sky & Clouds",grad:"linear-gradient(135deg,#0a1e3a,#2a5a8a 55%,#ffe9a8)",say:"Aasman mein baadal dheere-dheere tair rahe hain — upar ki duniya kitni wasee hai."},
+  earth:{hi:"Zameen ki waadi",en:"Green Valley",grad:"linear-gradient(135deg,#052e1b,#2e7a3a 55%,#d4af37)",say:"Hari-bhari waadi door tak phaili hai — zameen apni saari nematon ke saath saamne hai."},
+  wind:{hi:"Hawa aur ghaas",en:"Wind in the Grass",grad:"linear-gradient(135deg,#0a2e14,#4a7a2a 55%,#ffe9a8)",say:"Hawa ghaas ko jhuka rahi hai — lehar par lehar, jaise zameen saans le rahi ho."},
+  orchard:{hi:"Darakht aur baagh",en:"Trees & Orchard",grad:"linear-gradient(135deg,#052e1b,#14684e 55%,#f3dd9a)",say:"Bade-bade darakht khade hain, patton se roshni chhan kar aa rahi hai."},
+  animals:{hi:"Janwar aur charagah",en:"Animals at Pasture",grad:"linear-gradient(135deg,#1a2e05,#4a6b0b 55%,#ffe9a8)",say:"Charagah mein janwar sukoon se char rahe hain — qudrat ka pur-sukoon manzar."},
+  moon:{hi:"Chaand ki raat",en:"Moonlit Night",grad:"linear-gradient(135deg,#02060f,#12294a 55%,#f3dd9a)",say:"Chaand baadalon ke beech se jhaank raha hai, raat thandi aur khamosh hai."},
+  darkness:{hi:"Andhera aur dhund",en:"Darkness & Fog",grad:"linear-gradient(135deg,#010403,#0a1a12 55%,#5a7a68)",say:"Gehra andhera aur dhund hai — aur isi andhere mein hidayat ki roshni ki qadr samajh aati hai."},
+  dawn:{hi:"Fajr ki pehli roshni",en:"First Light of Dawn",grad:"linear-gradient(135deg,#140b2e,#8a5410 55%,#ffd98a)",say:"Fajr ki pehli roshni phoot rahi hai, parinde jaag rahe hain — nayi subah, nayi ummeed."},
   iron:{hi:"Loha aur taaqat",en:"Iron & Strength",grad:"linear-gradient(135deg,#0a0a0c,#2e2e36 55%,#ffb84d)",say:"Loha garam hai, chingaariyan ud rahi hain aur hathode ki chot se taaqat bann rahi hai."}
 };
 var CATEGORY_KEYWORDS = [
@@ -877,34 +954,209 @@ var CATEGORY_KEYWORDS = [
   ["rain", ["rain", "sent down water", "clouds", "springs", "baarish", "paani barsaya", "baadal", "chashme"]],
   ["night", ["night", "stars", "darkness of the night", "sleep", "raat", "sitaare", "neend"]],
   ["day", ["sunrise", "sunset", "morning", "daybreak", "dawn", "subah", "sooraj", "fajr"]],
-  ["forgiveness", ["forgiv", "repent", "pardon", "maaf", "tauba", "bakhsh"]],
-  ["warning", ["punish", "torment", "wrath", "warn", "azaab", "ghazab", "daraya"]],
-  ["prayer", ["prayer", "prostrat", "worship", "bow down", "namaz", "sajda", "ibadat", "ruku"]],
+  ["forgiveness", ["forgiv*", "repent", "pardon", "maaf", "tauba", "bakhsh"]],
+  ["warning", ["punish*", "torment", "wrath", "warn", "azaab", "ghazab", "daraya"]],
+  ["prayer", ["prayer", "prostrat*", "worship", "bow down", "namaz", "sajda", "ibadat", "ruku"]],
   ["guidance", ["straight path", "guidance", "hidayat", "seedhe raste", "seedha rasta"]],
   ["creation", ["created the heavens", "heavens and the earth", "lord of the worlds", "aasman aur zameen", "jahanon ka rab", "paida kiya"]],
   ["rahmah", ["most merciful", "entirely merciful", "mercy", "rahman", "raheem", "rahmat"]],
 ];
+
+/* Demo: zyada bareek manzar-matching — naye manzar + aam mauzuon ke ishare,
+   taaki har ayat ko uske matlab se milta video mile, random nahi. */
+CATEGORY_KEYWORDS.push(
+  ["waterfall", ["waterfall","jharna"]],
+  ["river", ["river","rivers","stream","streams","nadi","nahar","nadiyaan"]],
+  ["moon", ["moon","chaand nikla"]],
+  ["dawn", ["dawn","daybreak","fajr","subah ki roshni","pehli roshni"]],
+  ["darkness", ["darkness","andhera","andhere","zulmat"]],
+  ["sky", ["clouds","cloud","sky","heavens","aasman","baadalon"]],
+  ["earth", ["earth","land","zameen","zameen par"]],
+  ["wind", ["wind","winds","hawa","hawaayein"]],
+  ["orchard", ["trees","tree","fruit","fruits","grapes","olive","fig","darakht","phal","angoor","zaitoon","anjeer"]],
+  ["animals", ["cattle","camel","camels","horse","horses","elephant","spider","ant","ants","bee","fish","birds","bird","chaupaye","oont","haathi","makdi","cheenti","machhli","parinde"]],
+  ["guidance", ["believers","righteous","guided","truth","light","eemaan wale","nek log","haq","noor"]],
+  ["warning", ["disbelievers","disbelieved","hypocrites","satan","shaitaan","munafiq","kaafir","inkar karne wale"]],
+  ["descent", ["angels","angel","farishte","farishta"]],
+  ["darkness", ["jinn","shaitaan ka waswasa"]],
+  ["book", ["knowledge","wisdom","wise","ilm","hikmat","daana"]],
+  ["harvest", ["grateful","gratitude","thank","shukr","shukraguzaar","neamat","ne'mat"]],
+  ["home", ["marry","marriage","divorce","wives","wife","orphan","poor","nikaah","talaaq","yateem","miskeen"]],
+  ["balance", ["justice","just","insaaf","adl","haq ada"]],
+  ["heart", ["fear","afraid","love","dil","mohabbat","dar"]],
+  ["trial", ["hardship","difficulty","burden","mushkil","pareshani","bojha"]],
+  ["revival", ["life","death","dead","alive","zindagi","maut","zinda"]],
+  ["creation", ["created","creation","creator","paida","khaaliq","makhlooq"]],
+  ["dua", ["near","respond","answer","qareeb","qubool"]],
+  ["storm", ["fight","battle","war","jang","ladaai"]],
+  ["rahmah", ["merciful","gracious","rahmaan","raheem","rahmat"]],
+  ["prayer", ["mosque","masjid","sajda","namaaz"]],
+  ["sea", ["water","paani","samandar"]],
+  ["day", ["sun","sooraj","din ki roshni"]],
+  ["night", ["night","raat"]],
+  ["guidance", ["path","rasta","raasta"]],
+  ["jannah", ["reward","ajr","sawaab","jannat"]],
+  ["guidance", ["believe","believed","faith","eemaan","iman"]],
+  ["warning", ["evil","sin","sins","corrupters","corruption","transgress","cursed","disbelief","deceive","gunaah","fasaad","burai"]],
+  ["fire", ["fire","aag","jahannum","dozakh"]],
+  ["animals", ["cow","cows","gaaye","bakri","sheep","goat"]],
+  ["storm", ["thunderbolt","bijli giri"]],
+  ["book", ["revealed","revelation","verses","verse","wahy","aayaat","ayat"]],
+  ["resurrection", ["hereafter","day of judgment","day of resurrection","aakhirat","qayamat ka din","gather the people","assemble them"]],
+  ["harvest", ["wealth","spend","spending","loan","charity","maal","kharch","sadaqa","zakat"]],
+  ["balance", ["deeds","earned","account","amal","hisaab","covenant","ahd"]],
+  ["sky", ["sovereignty","kingdom","dominion","baadshahat","mulk"]],
+  ["desert", ["moses","abraham","noah","joseph","moosa","ibrahim","nooh","yusuf"]],
+  ["lamp", ["knows","knowing","knowledge of","jaanta hai","khabar"]],
+  ["earth", ["nation","nations","people of","qaum","logon"]],
+  ["dua", ["our lord","my lord","rabbana","aye rab","hamare rab"]],
+  ["heart", ["hearts","dil","dilon"]],
+  ["warning", ["wine","gambling","sharaab","jua"]],
+  ["guidance", ["messenger","prophet","rasool","nabi","paighambar"]],
+  ["rahmah", ["kind","kindness","gentle","meharbaan","narmi"]],
+  ["waterfall", ["springs gushing","fountains","chashme phoot"]],
+  ["dua", ["protector","helper","helpers","hifazat karne wala","madadgaar"]],
+  ["jannah", ["bounty","home of peace","salamati ka ghar","fazl"]],
+  ["book", ["reflect","qur'an","quran","ghaur","socho"]],
+  ["warning", ["murder","killed","slew","destroy","destruction","wrongdoers","disobedient","astray","wandering","qatl","halaak","zalim","nafarmaan","bhatke"]],
+  ["sky", ["sign","signs","nishaani","nishaaniyan"]],
+  ["earth", ["cities","city","sheher","bastiyan"]],
+  ["resurrection", ["promised","promise","earthquake","waada","zalzala"]],
+  ["desert", ["pharaoh","firaun","ishmael","jonah","lot","ismaeel","yunus","loot"]],
+  ["lamp", ["white","radiance","safed","chamak"]],
+  ["cave", ["refuge","caves","panaah","ghaar"]],
+  ["guidance", ["religion","deen","mazhab"]],
+  ["darkness", ["conceal","concealed","hidden","chhupaya","posheeda"]],
+  ["heart", ["soul","souls","jaan","rooh"]],
+  ["home", ["brother","brothers","bhai","bhaiyon"]],
+  ["trial", ["distress","saves you","museebat se","najaat"]],
+  ["rahmah", ["sufficient","kaafi hai","bharosa"]],
+  ["warning", ["partner","associate","shareek","shirk"]],
+  ["book", ["commanded","command","hukm diya","farmaan"]],
+  ["guidance", ["sincere","truthful","sachche","mukhlis"]],
+  ["earth", ["worlds","world","duniya","jahaan"]],
+  ["dua", ["worshippers","worshipping","ibaadat karne wale"]],
+  ["balance", ["unjust","justice","insaaf","zulm nahi"]],
+  ["sky", ["able","power","qudrat","taaqat"]],
+  ["guidance", ["good","goodness","bhalai","nek"]],
+  ["warning", ["escape","bach nahi","bhaag"]],
+  ["trial", ["forgot","forgotten","bhool gaye","ghafil"]],
+  ["jannah", ["doors of every","darwaze khol","ne'matein"]],
+  ["heart", ["secure","security","aman","sukoon"]],
+  ["desert", ["magician","magicians","jaadugar"]],
+  ["warning", ["desire","desires","khwahish","shahwat"]],
+  ["guidance", ["muslims","muslim","muslamaan"]],
+  ["creation", ["first","beginning","shuruaat","pehle"]],
+  ["earth", ["degrees","darje","martabe"]],
+  ["dua", ["sincere advisors","naseehat","khair khwah"]]
+);
+/* Har manzar ke nature videos (bina chehre ke) — ayat ke seed se variant badalta hai,
+   taaki lagataar ayaton par ek hi clip na dohraaye. */
+var VIDEO_SOURCES = {
+  jannah:["jannah-1","jannah-2"], rahmah:["rahmah-1","rahmah-2"], rain:["rain-1","rain-2"],
+  night:["night-1","night-2"], day:["day-1","day-2"], creation:["creation-1","creation-2"],
+  guidance:["guidance-1","guidance-2"], forgiveness:["forgiveness-1","forgiveness-2"],
+  warning:["warning-1","warning-2"], prayer:["prayer-1","prayer-2"], sea:["sea-1","sea-2"],
+  parting:["parting-1","parting-2"], desert:["desert-1","desert-2"], mountain:["mountain-1","mountain-2"],
+  cave:["cave-1"], oasis:["oasis-1","oasis-2"], harvest:["harvest-1","harvest-2"],
+  lamp:["lamp-1","lamp-2"], deepsea:["deepsea-1","deepsea-2"], storm:["storm-1","storm-2"],
+  revival:["revival-1","revival-2"], balance:["balance-1","balance-2"], home:["home-1","home-2"],
+  meadow:["meadow-1","meadow-2"], book:["book-1","book-2"], crescent:["crescent-1","crescent-2"],
+  sacred:["sacred-1","sacred-2"], trial:["trial-1","trial-2"], resurrection:["resurrection-1","resurrection-2"],
+  heart:["heart-1","heart-2"], descent:["descent-1","descent-2"], dua:["dua-1","dua-2"],
+  unity:["unity-1","unity-2"], fire:["fire-1","fire-2"], iron:["iron-1","iron-2"],
+  river:["river-1","river-2"], sky:["sky-1","sky-2"], earth:["earth-1","earth-2"],
+  wind:["wind-1","wind-2"], orchard:["orchard-1","orchard-2"], animals:["animals-1","animals-2"],
+  moon:["moon-1","moon-2"], darkness:["darkness-1","darkness-2"], dawn:["dawn-1","dawn-2"],
+  waterfall:["waterfall-1","waterfall-2"]
+};
+function videoForScene(category, seed, variant){
+  var list = VIDEO_SOURCES[category] || VIDEO_SOURCES.rahmah;
+  var idx = (variant===null || variant===undefined) ? Math.abs(seed||0) % list.length
+            : Math.abs(variant) % list.length;
+  var name = list[idx];
+  return "assets/videos/" + name + ".mp4";
+}
+function sceneVideoHtml(category, seed, cls, variant){
+  var meta = SCENE_META[category] || SCENE_META.rahmah;
+  return '<video class="'+(cls||'scene-video')+'" data-scene-video muted loop playsinline '+
+    'preload="none" aria-hidden="true" style="background:'+meta.grad+'" '+
+    'src="'+videoForScene(category, seed, variant)+'"></video>';
+}
+var sceneVideoObserver = ('IntersectionObserver' in window) ? new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    var v = e.target;
+    if(e.isIntersecting){
+      if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var pr = v.play(); if(pr && pr.catch) pr.catch(function(){});
+    } else if(!v.paused){ v.pause(); }
+  });
+},{rootMargin:'240px 0px', threshold:0.12}) : null;
+function observeSceneVideos(root){
+  if(!root) return;
+  root.querySelectorAll('video[data-scene-video]').forEach(function(v){
+    if(v.getAttribute('data-observed')) return;
+    v.setAttribute('data-observed','1');
+    if(sceneVideoObserver) sceneVideoObserver.observe(v);
+    else { var pr=v.play(); if(pr&&pr.catch)pr.catch(function(){}); }
+  });
+}
+/* Mashhoor ayaton ke liye haath se chuna manzar — full matching, koi gadbad nahi. */
+var AYAH_SCENE_OVERRIDE = {
+  "1:1":"rahmah:0","1:2":"creation","1:3":"rahmah:1","1:4":"resurrection","1:5":"prayer",
+  "1:6":"guidance","1:7":"guidance","2:45":"prayer","2:152":"heart","2:186":"dua",
+  "2:255":"creation","3:139":"dawn","3:173":"dua","9:51":"mountain","13:28":"heart",
+  "14:7":"harvest","16:97":"earth","24:35":"lamp","28:24":"oasis","39:53":"forgiveness",
+  "40:60":"dua","55:13":"jannah","65:3":"sky","93:3":"dawn","94:5":"dawn","94:6":"dawn",
+  "103:3":"guidance","112:1":"sky"
+};
 function sceneForText(text){
   var hay = ' ' + String(text||'').toLowerCase() + ' ';
   var best = {category:'rahmah', matched:'', score:0, confident:false};
+  function countKeyword(k){
+    var stem = k.slice(-1) === '*';
+    var needle = stem ? k.slice(0,-1) : k;
+    var count = 0, idx = hay.indexOf(needle);
+    while(idx !== -1 && count < 2){
+      var before = hay.charAt(idx-1), after = hay.charAt(idx+needle.length);
+      var beforeOk = !/[a-z]/.test(before);
+      var afterOk = stem || !/[a-z]/.test(after);
+      if(beforeOk && afterOk) count++;
+      idx = hay.indexOf(needle, idx + needle.length);
+    }
+    return count;
+  }
   CATEGORY_KEYWORDS.forEach(function(pair){
     var category = pair[0], score = 0, matched = '', matchedScore = 0;
     pair[1].forEach(function(keyword){
-      var k = keyword.toLowerCase(), count = 0, idx = hay.indexOf(k);
-      while(idx !== -1 && count < 2){ count++; idx = hay.indexOf(k, idx + k.length); }
+      var k = keyword.toLowerCase();
+      var count = countKeyword(k);
       if(count > 0){
         var weight = (k.length >= 12 ? 8 : k.length >= 7 ? 4 : k.length >= 4 ? 2 : 1) * count;
         score += weight;
-        if(weight > matchedScore){ matchedScore = weight; matched = keyword; }
+        if(weight > matchedScore){ matchedScore = weight; matched = keyword.replace(/\*$/,''); }
       }
     });
-    if(score > best.score) best = {category:category, matched:matched, score:score, confident:score >= 6};
+    if(score > best.score) best = {category:category, matched:matched, score:score, confident:score >= 4};
   });
   return best;
 }
-function sceneForVerse(v){
+function sceneForVerse(v, surahId){
   var wordsText = v.words.map(function(w){ return w.en; }).join(' ');
-  return sceneForText(v.english + ' ' + v.hindi + ' ' + wordsText);
+  var scene = sceneForText(v.english + ' ' + v.hindi + ' ' + wordsText);
+  if(scene.score === 0){
+    /* Abstract/qanooni mauzu wali ayat: sukoon wala nature manzar, har ayat par alag */
+    var calm = ['rahmah','guidance','earth','sky','heart','orchard'];
+    var seed = (surahId||1)*1000 + v.n;
+    scene = {category:calm[seed % calm.length], matched:'', score:0, confident:false};
+  }
+  var over = surahId ? AYAH_SCENE_OVERRIDE[surahId+':'+v.n] : null;
+  if(over){
+    var parts = over.split(':');
+    scene = {category:parts[0], matched:scene.matched, score:99, confident:true,
+             variant:(parts.length>1 ? +parts[1] : null)};
+  }
+  return scene;
 }
 
 /* Baked live data (build time par Quran.com / Hindi tarjuma source se liya gaya):
@@ -1687,8 +1939,8 @@ function wordsHtml(verse, opts){
   return html + '</div>';
 }
 function headerHtml(current){
-  var nav = [['Home','home'],['Aaj ki Ayah','aaj-ki-ayah'],['Quran mein Khojo','khoj'],
-             ['Saari Surah','surah-list'],['Kaise Seekhein','kaise-seekhein']];
+  var nav = [['Home','home'],['Aaj ki Ayah','aaj-ki-ayah'],['Dil Kaisa Hai','dil'],['Ek Minute','ek-minute'],
+             ['Shabd Khel','shabd-khel'],['Neend Mode','neend'],['Quran mein Khojo','khoj'],['Saari Surah','surah-list']];
   var navHtml = nav.map(function(item){
     var active = (item[1]==='home' && current==='home') || (item[1]==='surah-list' && current==='surah');
     return '<button type="button" data-nav="'+item[1]+'" '+(active?'class="active" aria-current="page"':'')+'>'+item[0]+'</button>';
@@ -1697,7 +1949,7 @@ function headerHtml(current){
     '<button type="button" class="brand" data-nav="home" aria-label="Quran Manzar homepage par jao">'+
       '<span class="brand-badge">'+icon('book',22)+'</span>'+
       '<span><span class="brand-name gold-text">Quran Manzar</span>'+
-      '<span class="brand-sub">Shabd-dar-shabd Quran website · Hindi tarjuma English aksharon me</span></span>'+
+      '<span class="brand-sub">Video Demo · ayat ke matlab jaisa nature video · Hindi tarjuma English aksharon me</span></span>'+
     '</button>'+
     '<nav class="main" aria-label="Website menu">'+navHtml+'</nav>'+
     '<div class="header-actions">'+
@@ -1722,15 +1974,485 @@ function footerHtml(){
       '</ul></nav>'+
     '<div><h3>Sources</h3><p class="footer-p">Arabic matn aur shabd-dar-shabd matlab: Quran.com<br>'+
       'Hindi tarjuma (English aksharon me): Farooq Khan &amp; Nadvi<br>Tilawat: Mishary Rashid Alafasy</p>'+
-      '<p class="footer-small">Manzar animation ayat ke matlab ki tasveer-kashi hai — unseen cheezon ki asal tasveer nahi.</p></div>'+
+      '<p class="footer-small">Manzar video ayat ke matlab se milta-julta nature manzar hai — unseen cheezon ki asal tasveer nahi. Videos: Coverr aur Mixkit free stock.</p></div>'+
     '</div><div class="footer-bottom">Al-Fatihah se An-Nas tak — poora Quran, shabd-dar-shabd.</div></footer>';
 }
+
+/* ================= demo features: dil, ek minute, khel, neend ================= */
+var MOODS = {
+  udaas:{label:'Udaas hoon', sub:'Dil bhaari hai, man nahi lag raha', ayahs:[
+    [93,3,'Tum udaas ho to ye ayat tumhare liye hai — Allah ne tumhe chhoda nahi hai, aur na woh tumse naraaz hai.'],
+    [94,6,'Mushkil ke saath hi aasaani hai — ye waqt bhi guzar jayega, in shaa Allah.'],
+    [3,139,'Kamzor mat pado, gham mat karo — tum hi buland rahoge, agar tum momin ho.']]},
+  pareshan:{label:'Pareshan hoon', sub:'Fikr hai, dil bechain hai', ayahs:[
+    [13,28,'Dil ka sukoon Allah ki yaad mein hai — is ayat ko dheere-dheere padho, saans lo, sukoon aayega.'],
+    [65,3,'Jo Allah par bharosa kare, Allah uske liye kaafi hai — rizq aur raasta wahan se aata hai jahan se socha bhi nahi hota.'],
+    [40,60,'Allah khud keh raha hai: Mujhe pukaaro, main qubool karunga. Apni pareshani dua mein rakh do.']]},
+  shukraguzaar:{label:'Shukraguzaar hoon', sub:'Dil khush hai, shukr ada karna hai', ayahs:[
+    [14,7,'Shukr karoge to Allah aur zyada dega — aaj ki nematon ko gin kar shukr ada karo.'],
+    [2,152,'Mujhe yaad karo, main tumhe yaad karunga — shukr ka sabse khoobsurat tareeka zikr hai.'],
+    [55,13,'Apne Rab ki kaun-kaun si nematon ko jhutlaoge? Har nemat par dil se Alhamdulillah.']]},
+  dara:{label:'Dara hua hoon', sub:'Dar lag raha hai, himmat chahiye', ayahs:[
+    [9,51,'Hamein wahi pahunchega jo Allah ne likh diya hai — wahi hamara maalik aur hifazat karne wala hai.'],
+    [3,173,'Logon ne daraya to unka eemaan aur badh gaya — kaha: Allah hamein kaafi hai, woh behtareen kaarsaaz hai.'],
+    [65,3,'Jo Allah par bharosa kare, Allah uske liye kaafi hai — dar ki jagah bharosa rakho.']]}
+};
+var moodState = {key:null, idx:0};
+var MINUTE_AYAHS = [
+  [93,3,'Allah ne tumhe chhoda nahi hai. Udaasi mein bhi woh tumhare saath hai — bas uski taraf palat kar dekho.'],
+  [94,6,'Har mushkil ke saath aasaani bandhi hui hai. Aaj ki mushkil ko sabr se dekho, aasaani raaste mein hai.'],
+  [13,28,'Dil ka chain paisa ya shohrat nahi, Allah ki yaad hai. Aaj paanch minute zikr ke liye nikalo.'],
+  [14,7,'Shukr ne\'mat ko badhata hai. Aaj teen ne\'matein gin kar Alhamdulillah kaho.'],
+  [2,152,'Tum Allah ko yaad karo, woh tumhe yaad karega. Zikr se din ki shuruaat karo.'],
+  [40,60,'Dua ka darwaza hamesha khula hai. Jo chahiye, seedha Allah se maango.'],
+  [1,6,'Seedha raasta roz maangna padta hai. Har namaaz mein ye dua tumhari hidayat ki zamanat hai.'],
+  [112,1,'Allah ek hai, uska koi shareek nahi. Tauheed hi dil ki sabse badi taaqat hai.'],
+  [55,13,'Ne\'matein ginna shuru karo, shikayatein khud kam ho jayengi.'],
+  [3,139,'Gham aur kamzori mein bhi eemaan tumhe buland rakhta hai. Himmat mat haaro.'],
+  [9,51,'Jo Allah ne likha hai wahi hoga, aur wohi tumhara hifazat karne wala hai. Bharosa rakho.'],
+  [16,97,'Nek amal aur eemaan se Allah paakeeza zindagi deta hai — aaj ek chhota nek kaam karo.'],
+  [103,3,'Waqt guzar raha hai. Eemaan, nek amal, haq aur sabr — yahi khasaare se bachata hai.'],
+  [2,186,'Allah qareeb hai, dua sunta hai. Use pukaarne mein der mat karo.'],
+  [39,53,'Gunaah kitne bhi hon, Allah ki rahmat se mayoos mat ho. Tauba ka darwaza khula hai.'],
+  [65,3,'Bharosa Allah par rakho, woh kaafi hai. Raasta wahan se khulta hai jahan se ummeed nahi hoti.'],
+  [28,24,'Moosa (AS) ne thak kar, bhookhe hokar dua ki — aur Allah ne raasta khol diya. Tum bhi dua karo.'],
+  [2,45,'Museebat mein sabr aur namaaz ka sahaara pakdo. Namaaz dil ko taaqat deti hai.']
+];
+function dayIndex(){
+  var now = new Date();
+  var start = new Date(now.getFullYear(),0,0);
+  return Math.floor((now - start) / 86400000);
+}
+function featuresHtml(){
+  var moodBtns = Object.keys(MOODS).map(function(k){
+    var m = MOODS[k];
+    return '<button type="button" class="mood-btn" data-mood="'+k+'" aria-pressed="false">'+
+      '<b>'+esc(m.label)+'</b><span>'+esc(m.sub)+'</span></button>';
+  }).join('');
+  return '<div class="feature-grid">'+
+  '<section id="dil" class="feature-card" aria-label="Aaj dil kaisa hai">'+
+    '<h2>'+icon('heart',22)+'Aaj dil kaisa hai?</h2>'+
+    '<p class="feature-lede">Jo haal dil ka hai, woh chuno — usi haal ke hisaab se ayat, uske manzar video ke saath milegi.</p>'+
+    '<div class="mood-grid">'+moodBtns+'</div>'+
+    '<div id="mood-result"></div>'+
+  '</section>'+
+  '<section id="ek-minute" class="feature-card" aria-label="Ek ayah, ek minute">'+
+    '<h2>'+icon('calendar',22)+'Ek ayah, ek minute</h2>'+
+    '<p class="feature-lede">Roz ek ayat — matlab, manzar video aur ek chhoti si seekh. Card ko WhatsApp par doston ko bhi bhej sakte ho.</p>'+
+    '<div id="minute-body"><p class="feature-lede">Aaj ki ayat aa rahi hai…</p></div>'+
+  '</section>'+
+  '</div>'+
+  '<div class="feature-grid">'+
+  '<section id="shabd-khel" class="feature-card" aria-label="Shabd seekhne ka khel">'+
+    '<h2>'+icon('grad',22)+'Shabd seekhne ka khel</h2>'+
+    '<p class="feature-lede">Arabic shabd dekho, sahi matlab chuno. Roz khelo, points kamao aur streak banao.</p>'+
+    '<div class="game-top">'+
+      '<span class="game-stat">Aaj ke points <b id="game-points">0</b></span>'+
+      '<span class="game-stat">Streak <b id="game-streak">0</b> din</span>'+
+      '<span class="game-stat">Kul points <b id="game-total">0</b></span>'+
+    '</div>'+
+    '<div id="game-body"></div>'+
+  '</section>'+
+  '<section id="neend" class="feature-card" aria-label="Neend mode">'+
+    '<h2>'+icon('moon',22)+'Neend mode</h2>'+
+    '<p class="feature-lede">Dheemi tilawat, andheri screen aur sleep timer — waqt poora hote hi awaaz khud band ho jayegi.</p>'+
+    '<p class="sleep-label">Kaunsi surah sunte hue sona hai?</p>'+
+    '<div class="sleep-opts" id="sleep-surahs"></div>'+
+    '<p class="sleep-label">Kitni der baad band ho?</p>'+
+    '<div class="sleep-opts" id="sleep-timers"></div>'+
+    '<div class="mini-cta"><button type="button" class="btn-gold" id="sleep-start">'+icon('play',18)+'Neend mode shuru karo</button></div>'+
+  '</section>'+
+  '</div>';
+}
+function verseMiniHtml(surah, ayah, verse, meta, dilBaat, extraBtn){
+  var scene = sceneForVerse(verse, surah);
+  var sm = SCENE_META[scene.category];
+  return '<div class="verse-mini">'+
+    '<button type="button" class="scene-strip" data-manzar="'+surah+':'+ayah+'" '+
+      'aria-label="Ayat ka manzar video: '+esc(sm.hi)+'">'+
+      sceneVideoHtml(scene.category, surah*1000+ayah, null, scene.variant)+
+      '<span class="shade"></span><span class="cap"><span class="scene-chip glass">'+
+      '<span class="dot" style="background:'+sm.grad+'">'+icon('sparkle',13)+'</span>'+esc(sm.hi)+'</span>'+
+      '<span style="flex:1"></span><span class="pill-gold">'+esc(meta?meta.name:'Surah '+surah)+' · '+surah+':'+ayah+'</span></span></button>'+
+    '<div class="verse-mini-in">'+
+      (dilBaat ? '<p class="dil-baat">'+esc(dilBaat)+'</p>' : '')+
+      wordsHtml(verse,{surah:surah,animate:true,scale:1.02})+
+      (verse.hindi ? '<p class="daily-hindi" style="margin-top:.75rem">'+esc(verse.hindi)+'</p>' : '')+
+      '<div class="mini-cta">'+
+        '<button type="button" class="btn-gold" data-mini-play="'+surah+':'+ayah+'">'+icon('play',17)+'Suno</button>'+
+        '<button type="button" class="btn-ghost" data-manzar="'+surah+':'+ayah+'">'+icon('eye',17)+'Manzar</button>'+
+        '<button type="button" class="btn-ghost" data-open-surah="'+surah+'" data-open-ayah="'+ayah+'">Poori surah '+icon('arrowR',16)+'</button>'+
+        (extraBtn||'')+
+      '</div>'+
+    '</div></div>';
+}
+function bindMiniPlay(root){
+  root.querySelectorAll('[data-mini-play]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var p = b.getAttribute('data-mini-play').split(':');
+      loadSurah(+p[0]).then(function(data){
+        var verse = data.verses[+p[1]-1];
+        if(verse) Player.playVerse(+p[0], +p[1], verse, {key:'mini'+p[0]+':'+p[1]});
+      }).catch(function(){});
+    });
+  });
+}
+function showMood(key){
+  moodState.key = key;
+  document.querySelectorAll('[data-mood]').forEach(function(b){
+    var on = b.getAttribute('data-mood') === key;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  var list = MOODS[key].ayahs;
+  var pick = list[(dayIndex() + moodState.idx) % list.length];
+  var box = document.getElementById('mood-result');
+  if(!box) return;
+  box.innerHTML = '<p class="feature-lede" style="margin-top:1rem">Tumhare dil ke liye ayat aa rahi hai…</p>';
+  loadSurah(pick[0]).then(function(data){
+    if(moodState.key !== key) return;
+    var verse = data.verses[pick[1]-1];
+    box.innerHTML = verseMiniHtml(pick[0], pick[1], verse, data.meta, pick[2],
+      '<button type="button" class="btn-ghost" id="mood-next">Dusri ayah do</button>');
+    observeSceneVideos(box); bindMiniPlay(box);
+    var nx = document.getElementById('mood-next');
+    if(nx) nx.addEventListener('click', function(){ moodState.idx++; showMood(key); });
+  }).catch(function(){
+    box.innerHTML = '<p class="feature-lede" style="margin-top:1rem">Ayat nahi aayi — internet check karke dobara tap karo.</p>';
+  });
+}
+var minuteState = {surah:0, ayah:0, verse:null, meta:null, lesson:''};
+function loadMinute(){
+  var pick = MINUTE_AYAHS[dayIndex() % MINUTE_AYAHS.length];
+  minuteState.surah = pick[0]; minuteState.ayah = pick[1]; minuteState.lesson = pick[2];
+  var box = document.getElementById('minute-body');
+  if(!box) return;
+  loadSurah(pick[0]).then(function(data){
+    var verse = data.verses[pick[1]-1];
+    minuteState.verse = verse; minuteState.meta = data.meta;
+    var scene = sceneForVerse(verse, pick[0]);
+    var sm = SCENE_META[scene.category];
+    box.innerHTML = '<div class="minute-card">'+
+      '<button type="button" class="scene-strip" data-manzar="'+pick[0]+':'+pick[1]+'" aria-label="Ayat ka manzar video: '+esc(sm.hi)+'">'+
+        sceneVideoHtml(scene.category, pick[0]*1000+pick[1], null, scene.variant)+
+        '<span class="shade"></span><span class="cap"><span class="scene-chip glass">'+
+        '<span class="dot" style="background:'+sm.grad+'">'+icon('sparkle',13)+'</span>'+esc(sm.hi)+'</span>'+
+        '<span style="flex:1"></span><span class="pill-gold">'+esc(data.meta.name)+' · '+pick[0]+':'+pick[1]+'</span></span></button>'+
+      '<div class="minute-in">'+
+        wordsHtml(verse,{surah:pick[0],animate:true,scale:1.05})+
+        (verse.hindi ? '<p class="daily-hindi" style="margin-top:.75rem">'+esc(verse.hindi)+'</p>' : '')+
+        '<p class="minute-lesson"><b>Aaj ki seekh:</b> '+esc(pick[2])+'</p>'+
+        '<div class="mini-cta">'+
+          '<button type="button" class="btn-gold" data-mini-play="'+pick[0]+':'+pick[1]+'">'+icon('play',17)+'Suno</button>'+
+          '<button type="button" class="btn-ghost" id="minute-wa">WhatsApp par bhejo</button>'+
+          '<button type="button" class="btn-ghost" id="minute-copy">Copy karo</button>'+
+        '</div>'+
+        '<p class="game-msg" id="minute-msg" role="status"></p>'+
+      '</div></div>';
+    observeSceneVideos(box); bindMiniPlay(box);
+    document.getElementById('minute-wa').addEventListener('click', function(){
+      var text = minuteShareText();
+      window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
+    });
+    document.getElementById('minute-copy').addEventListener('click', function(){
+      var text = minuteShareText();
+      var msg = document.getElementById('minute-msg');
+      function done(){ if(msg) msg.textContent = 'Copy ho gaya — jahan chaaho paste kar do.'; }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done).catch(function(){ fallbackCopy(text); done(); });
+      } else { fallbackCopy(text); done(); }
+    });
+  }).catch(function(){
+    box.innerHTML = '<p class="feature-lede">Aaj ki ayat nahi aayi — internet check karo.</p>';
+  });
+}
+function minuteShareText(){
+  var v = minuteState.verse, m = minuteState.meta;
+  if(!v) return '';
+  return 'Ek ayah, ek minute\n\n' + v.arabic + '\n\n' + (v.hindi||'') +
+    '\n\n— Surah ' + (m?m.name:'') + ' ' + minuteState.surah + ':' + minuteState.ayah +
+    '\n\nAaj ki seekh: ' + minuteState.lesson;
+}
+function fallbackCopy(text){
+  var ta = document.createElement('textarea');
+  ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); } catch(e){}
+  document.body.removeChild(ta);
+}
+/* ---- shabd khel ---- */
+var GAME_WORDS = [
+  ["بِسْمِ","bis'mi","In (the) name","1:1"],["ٱلرَّحْمَـٰنِ","ar-rahmaan","the Most Gracious","1:1"],
+  ["ٱلرَّحِيمِ","ar-raheem","the Most Merciful","1:1"],["ٱلْحَمْدُ","al-hamdu","All praises and thanks","1:2"],
+  ["رَبِّ","rabbi","the Lord","1:2"],["ٱلْعَـٰلَمِينَ","al-aalameen","of the universe","1:2"],
+  ["مَـٰلِكِ","maaliki","the Master","1:4"],["يَوْمِ","yawmi","the Day","1:4"],
+  ["ٱلدِّينِ","ad-deen","the Judgment","1:4"],["نَعْبُدُ","na'budu","we worship","1:5"],
+  ["نَسْتَعِينُ","nasta'een","we ask for help","1:5"],["ٱهْدِنَا","ihdinaa","Guide us","1:6"],
+  ["ٱلصِّرَٰطَ","as-siraat","the path","1:6"],["ٱلْمُسْتَقِيمَ","al-mustaqeem","the straight","1:6"],
+  ["قُلْ","qul","Say","112:1"],["أَحَدٌ","ahad","the One","112:1"],
+  ["ٱلصَّمَدُ","as-samad","the Eternal, the Absolute","112:2"],["أَعُوذُ","a'oodhu","I seek refuge","113:1"],
+  ["ٱلْفَلَقِ","al-falaq","the dawn","113:1"],["شَرِّ","sharri","the evil","113:2"],
+  ["خَلَقَ","khalaqa","He created","113:2"],["ٱلنَّاسِ","an-naas","mankind","114:1"],
+  ["مَلِكِ","maliki","the King","114:2"],["ٱلْوَسْوَاسِ","al-waswaas","the whisperer","114:4"],
+  ["ٱلْجِنَّةِ","al-jinnah","the jinn","114:6"],["نَصْرُ","nasru","the Help","110:1"],
+  ["ٱلْفَتْحُ","al-fath","the Victory","110:1"],["دِينِ","deeni","the religion","110:2"],
+  ["ٱلْعَصْرِ","al-asr","the time","103:1"],["ٱلْإِنسَـٰنَ","al-insaan","mankind","103:2"],
+  ["خُسْرٍ","khusr","loss","103:2"],["ٱلصَّـٰلِحَـٰتِ","as-saalihaat","righteous deeds","103:3"],
+  ["بِٱلْحَقِّ","bil-haqq","to the truth","103:3"],["بِٱلصَّبْرِ","bis-sabr","to patience","103:3"],
+  ["ٱلْعُسْرِ","al-usr","the hardship","94:5"],["يُسْرًا","yusra","ease","94:5"],
+  ["صَدْرَكَ","sadrak","your breast","94:1"],["وَٱلضُّحَىٰ","wad-duhaa","the morning brightness","93:1"],
+  ["وَٱلَّيْلِ","wal-layl","the night","93:2"],["يَتِيمًۭا","yateema","an orphan","93:6"],
+  ["ٱلْفِيلِ","al-feel","the Elephant","105:1"],["طَيْرًا","tayra","birds","105:3"],
+  ["ٱلشِّتَآءِ","ash-shitaa","the winter","106:2"],["وَٱلصَّيْفِ","was-sayf","the summer","106:2"],
+  ["جُوعٍۢ","joo'","hunger","106:4"],["خَوْفٍۢ","khawf","fear","106:4"],
+  ["ٱلْيَتِيمَ","al-yateem","the orphan","107:2"],["ٱلْمِسْكِينِ","al-miskeen","the poor","107:3"],
+  ["ٱلْكَـٰفِرُونَ","al-kaafiroon","the disbelievers","109:1"],["نَارًۭا","naara","a Fire","111:3"]
+];
+var gameState = {word:null, answered:false, round:0};
+function gameStore(){
+  try {
+    var raw = localStorage.getItem('qm-shabd-khel');
+    if(raw) return JSON.parse(raw);
+  } catch(e){}
+  return {date:'', points:0, total:0, streak:0, lastDay:''};
+}
+function gameSave(s){
+  try { localStorage.setItem('qm-shabd-khel', JSON.stringify(s)); } catch(e){}
+}
+function todayKey(offset){
+  var d = new Date(); d.setDate(d.getDate() + (offset||0));
+  return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+}
+function gameTouchDay(){
+  var s = gameStore();
+  if(s.date !== todayKey(0)){
+    if(s.lastDay === todayKey(-1)) s.streak = (s.streak||0) + 1;
+    else if(s.lastDay !== todayKey(0)) s.streak = 1;
+    s.date = todayKey(0); s.points = 0; s.lastDay = todayKey(0);
+    gameSave(s);
+  }
+  return s;
+}
+function gamePaintStats(){
+  var s = gameStore();
+  var a = document.getElementById('game-points'), b = document.getElementById('game-streak'),
+      c = document.getElementById('game-total');
+  if(a) a.textContent = s.points||0;
+  if(b) b.textContent = s.streak||0;
+  if(c) c.textContent = s.total||0;
+}
+function shuffle(arr){
+  for(var i=arr.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=arr[i]; arr[i]=arr[j]; arr[j]=t; }
+  return arr;
+}
+function gameNext(){
+  var body = document.getElementById('game-body');
+  if(!body) return;
+  gameState.answered = false; gameState.round++;
+  var word = GAME_WORDS[Math.floor(Math.random()*GAME_WORDS.length)];
+  gameState.word = word;
+  var pool = shuffle(GAME_WORDS.filter(function(w){ return w[2] !== word[2]; }).slice());
+  var opts = shuffle([word[2], pool[0][2], pool[1][2], pool[2][2]]);
+  body.innerHTML =
+    '<p dir="rtl" lang="ar" class="game-word font-quran">'+esc(word[0])+'</p>'+
+    '<p class="game-tr">'+esc(word[1])+' · Surah '+esc(word[3])+'</p>'+
+    '<p class="game-q">Is shabd ka sahi matlab kaunsa hai?</p>'+
+    '<div class="game-opts">'+opts.map(function(o){
+      return '<button type="button" class="game-opt" data-game-opt="'+esc(o)+'">'+esc(o)+'</button>';
+    }).join('')+'</div>'+
+    '<p class="game-msg" id="game-msg" role="status"></p>'+
+    '<div class="mini-cta" style="justify-content:center"><button type="button" class="btn-gold" id="game-next" style="display:none">Agla shabd '+icon('arrowR',16)+'</button></div>';
+  body.querySelectorAll('[data-game-opt]').forEach(function(b){
+    b.addEventListener('click', function(){ gameAnswer(b); });
+  });
+  var nx = document.getElementById('game-next');
+  if(nx) nx.addEventListener('click', gameNext);
+  gamePaintStats();
+}
+function gameAnswer(btn){
+  if(gameState.answered) return;
+  gameState.answered = true;
+  var word = gameState.word;
+  var right = btn.getAttribute('data-game-opt') === word[2];
+  document.querySelectorAll('[data-game-opt]').forEach(function(b){
+    b.disabled = true;
+    if(b.getAttribute('data-game-opt') === word[2]) b.classList.add('right');
+    else if(b === btn) b.classList.add('wrong');
+  });
+  var msg = document.getElementById('game-msg');
+  if(right){
+    var s = gameTouchDay();
+    s.points = (s.points||0) + 10; s.total = (s.total||0) + 10;
+    gameSave(s);
+    if(msg) msg.innerHTML = 'Bilkul sahi! <b style="color:var(--gold)">+10 points</b> — '+esc(word[1])+' matlab “'+esc(word[2])+'”';
+  } else {
+    if(msg) msg.innerHTML = 'Koi baat nahi — sahi matlab hai “<b>'+esc(word[2])+'</b>”. Agla shabd try karo.';
+  }
+  var nx = document.getElementById('game-next');
+  if(nx) nx.style.display = '';
+  gamePaintStats();
+}
+/* ---- neend mode ---- */
+var SLEEP_SURAHS = [[67,'Al-Mulk'],[36,'Ya-Sin'],[55,'Ar-Rahman'],[56,"Al-Waqi'ah"],[18,'Al-Kahf'],[112,'Al-Ikhlas']];
+var SLEEP_TIMERS = [1,10,20,30,45];
+var sleepState = {surah:67, minutes:20, audio:null, timer:null, endsAt:0, ayah:1, total:30, paused:false};
+function bindSleep(){
+  var sBox = document.getElementById('sleep-surahs');
+  var tBox = document.getElementById('sleep-timers');
+  if(!sBox || !tBox) return;
+  sBox.innerHTML = SLEEP_SURAHS.map(function(s){
+    return '<button type="button" class="sleep-chip'+(s[0]===sleepState.surah?' on':'')+'" data-sleep-surah="'+s[0]+'">Surah '+esc(s[1])+'</button>';
+  }).join('');
+  tBox.innerHTML = SLEEP_TIMERS.map(function(m){
+    return '<button type="button" class="sleep-chip'+(m===sleepState.minutes?' on':'')+'" data-sleep-min="'+m+'">'+m+' minute</button>';
+  }).join('');
+  sBox.querySelectorAll('[data-sleep-surah]').forEach(function(b){
+    b.addEventListener('click', function(){
+      sleepState.surah = +b.getAttribute('data-sleep-surah');
+      sBox.querySelectorAll('.sleep-chip').forEach(function(x){ x.classList.toggle('on', x===b); });
+    });
+  });
+  tBox.querySelectorAll('[data-sleep-min]').forEach(function(b){
+    b.addEventListener('click', function(){
+      sleepState.minutes = +b.getAttribute('data-sleep-min');
+      tBox.querySelectorAll('.sleep-chip').forEach(function(x){ x.classList.toggle('on', x===b); });
+    });
+  });
+  var start = document.getElementById('sleep-start');
+  if(start) start.addEventListener('click', startSleep);
+}
+function sleepRoot(){
+  var root = document.getElementById('sleep-root');
+  if(!root){
+    root = document.createElement('div');
+    root.id = 'sleep-root';
+    document.body.appendChild(root);
+  }
+  return root;
+}
+function startSleep(){
+  Player.stop();
+  if(Music.on) Music.stop();
+  var meta = surahMeta(sleepState.surah);
+  sleepState.total = meta ? meta.verses : 30;
+  sleepState.ayah = 1; sleepState.paused = false;
+  sleepState.endsAt = Date.now() + sleepState.minutes * 60000;
+  var root = sleepRoot();
+  root.innerHTML =
+    '<video data-scene-video muted loop playsinline preload="auto" src="'+videoForScene('night', sleepState.surah)+'"></video>'+
+    '<div class="sleep-in">'+
+      '<p class="sleep-ref">Neend mode · Surah '+esc(meta?meta.name:sleepState.surah)+'</p>'+
+      '<div class="sleep-clock" id="sleep-clock">--:--</div>'+
+      '<p class="sleep-ref" id="sleep-ayah">Ayah 1 / '+sleepState.total+' · dheemi tilawat</p>'+
+      '<div class="sleep-cta">'+
+        '<button type="button" class="btn-ghost" id="sleep-pause">Roko</button>'+
+        '<button type="button" class="btn-ghost" id="sleep-more">+5 minute</button>'+
+        '<button type="button" class="btn-gold" id="sleep-stop">Band karo</button>'+
+      '</div>'+
+    '</div>';
+  root.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  var vid = root.querySelector('video');
+  if(vid){ var vp = vid.play(); if(vp && vp.catch) vp.catch(function(){}); }
+  if(navigator.wakeLock && navigator.wakeLock.request){
+    navigator.wakeLock.request('screen').catch(function(){});
+  }
+  if(!sleepState.audio){
+    sleepState.audio = new Audio();
+    sleepState.audio.addEventListener('timeupdate', function(){
+      if(!sleepState.paused && sleepState.endsAt && Date.now() >= sleepState.endsAt) stopSleep(true);
+    });
+    sleepState.audio.addEventListener('ended', function(){
+      if(!document.getElementById('sleep-root').classList.contains('open')) return;
+      if(!sleepState.paused && Date.now() >= sleepState.endsAt){ stopSleep(true); return; }
+      sleepState.ayah = sleepState.ayah >= sleepState.total ? 1 : sleepState.ayah + 1;
+      playSleepAyah();
+    });
+  }
+  playSleepAyah();
+  clearInterval(sleepState.timer);
+  sleepState.timer = setInterval(sleepTick, 500);
+  sleepTick();
+  document.getElementById('sleep-stop').addEventListener('click', function(){ stopSleep(false); });
+  document.getElementById('sleep-more').addEventListener('click', function(){
+    if(sleepState.paused){ sleepState.remainMs = (sleepState.remainMs||0) + 5*60000; } else { sleepState.endsAt += 5*60000; } sleepTick();
+  });
+  document.getElementById('sleep-pause').addEventListener('click', function(){
+    var btn = this;
+    if(sleepState.paused){
+      sleepState.paused = false;
+      sleepState.endsAt = Date.now() + (sleepState.remainMs || 60000);
+      var pr = sleepState.audio.play(); if(pr && pr.catch) pr.catch(function(){});
+      btn.textContent = 'Roko';
+    } else {
+      sleepState.paused = true;
+      sleepState.remainMs = Math.max(0, sleepState.endsAt - Date.now());
+      sleepState.audio.pause();
+      btn.textContent = 'Phir chalao';
+    }
+  });
+}
+function playSleepAyah(){
+  var a = sleepState.audio;
+  a.src = 'https://verses.quran.com/Alafasy/mp3/' + pad3(sleepState.surah) + pad3(sleepState.ayah) + '.mp3';
+  a.playbackRate = 0.85;
+  a.volume = 1;
+  var lbl = document.getElementById('sleep-ayah');
+  if(lbl) lbl.textContent = 'Ayah ' + sleepState.ayah + ' / ' + sleepState.total + ' · dheemi tilawat';
+  var pr = a.play(); if(pr && pr.catch) pr.catch(function(){});
+}
+function sleepTick(){
+  var clock = document.getElementById('sleep-clock');
+  if(!clock) return;
+  var remain = sleepState.paused ? (sleepState.remainMs||0) : sleepState.endsAt - Date.now();
+  if(remain <= 0){ stopSleep(true); return; }
+  var sec = Math.ceil(remain/1000);
+  var mm = Math.floor(sec/60), ss = sec%60;
+  clock.textContent = mm + ':' + (ss<10?'0':'') + ss;
+  if(sleepState.audio && !sleepState.paused){
+    sleepState.audio.volume = remain < 20000 ? Math.max(0.05, remain/20000) : 1;
+  }
+}
+function stopSleep(finished){
+  clearInterval(sleepState.timer);
+  if(sleepState.audio){ sleepState.audio.pause(); sleepState.audio.removeAttribute('src'); }
+  var root = document.getElementById('sleep-root');
+  if(root){
+    if(finished){
+      root.innerHTML = '<div class="sleep-in"><p class="sleep-ref">Neend mode khatam</p>'+
+        '<div class="sleep-clock" style="font-size:2rem">Shab bakhair</div>'+
+        '<p class="sleep-ref">Tilawat band ho gayi hai. Allah hifazat kare.</p>'+
+        '<div class="sleep-cta"><button type="button" class="btn-gold" id="sleep-close">Theek hai</button></div></div>';
+      var c = document.getElementById('sleep-close');
+      if(c) c.addEventListener('click', function(){
+        root.classList.remove('open'); root.innerHTML='';
+        document.body.style.overflow='';
+      });
+    } else {
+      root.classList.remove('open'); root.innerHTML='';
+      document.body.style.overflow='';
+    }
+  }
+}
+function bindFeatures(){
+  document.querySelectorAll('[data-mood]').forEach(function(b){
+    b.addEventListener('click', function(){
+      moodState.idx = 0;
+      showMood(b.getAttribute('data-mood'));
+    });
+  });
+  loadMinute();
+  gameTouchDay();
+  gameNext();
+  bindSleep();
+}
+
 
 /* ================= homepage ================= */
 var dailyState = {verse:null, surah:0, ayah:0, meta:null, step:-1, timer:null, error:false};
 function renderHome(){
   state.route = {name:'home'};
-  document.title = 'Quran Manzar — Quran, shabd-dar-shabd';
+  document.title = 'Quran Manzar — Video Demo';
   var ref = dailyRef(); dailyState.surah = ref[0]; dailyState.ayah = ref[1];
   var lastMeta = surahMeta(state.lastRead.surah);
   var continueLabel = 'Padhna jaari rakho — '+(lastMeta?lastMeta.name:'Al-Fatihah')+' '+state.lastRead.surah+':'+state.lastRead.ayah;
@@ -1739,7 +2461,7 @@ function renderHome(){
   '<section class="hero star-pattern"><div class="hero-grid"><div>'+
     '<p class="salaam">Assalamu alaikum</p>'+
     '<h1 class="hero-title"><span class="gold-text">Quran, shabd-dar-shabd</span>'+
-    '<span class="hero-sub">Har Arabic shabd, uska matlab, Hindi tarjuma English aksharon me — aur har ayat ke asal manzar mein khade hone ka ehsaas.</span></h1>'+
+    '<span class="hero-sub">Har Arabic shabd, uska matlab, Hindi tarjuma English aksharon me — aur ayat ke matlab se milta-julta asal nature video, bina kisi chehre ke.</span></h1>'+
     '<p dir="rtl" lang="ar" class="bismillah font-quran">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</p>'+
     '<div class="hero-cta">'+
       '<button type="button" class="btn-gold" data-open-surah="'+state.lastRead.surah+'" data-open-ayah="'+state.lastRead.ayah+'">'+icon('book',18)+esc(continueLabel)+'</button>'+
@@ -1757,6 +2479,8 @@ function renderHome(){
       '<div id="daily-body"><p class="center-note" style="color:rgba(209,250,229,.8)">Aaj ki ayat aa rahi hai…</p></div>'+
     '</div>'+
   '</div></section>';
+
+  html += featuresHtml();
 
   if(bookmarkKeys.length){
     html += '<section class="bookmark-row" aria-label="Bookmark ki gayi ayah"><h2>'+icon('bookmark',18)+'Tumhari bookmark ayah</h2><div class="chips" style="margin-top:0">'+
@@ -1791,7 +2515,7 @@ function renderHome(){
   html += '<section id="kaise-seekhein" class="block" aria-label="Kaise seekhein">'+
     '<h2 class="title">Is website par kaise seekhein</h2><div class="learn-grid">'+
     [['grad','1. Shabd-dar-shabd','Kisi bhi ayat ke shabd par tap karo — Arabic shabd, uska English matlab aur awaaz, ek-ek karke seekho.'],
-     ['eye','2. Ayat ka manzar','Har ayat ka animation usi ke matlab ki jagah jaisa hai — samandar phatna, ghaar ki roshni, baarish se zinda zameen. Dil ko sukoon, jaise tum khud wahan khade ho.'],
+     ['eye','2. Ayat ka manzar','Har ayat ke saath uske matlab se milta-julta nature video chalta hai — baarish wali ayat par baarish, samandar wali par lehrein, noor wali par roshni. Kuch gehri/qaanooni ayaton par sukoon bhara nature mahaul dikhta hai. Koi chehra nahi, sirf manzar.'],
      ['headphones','3. Tilawat ke saath','Mishary Alafasy ki tilawat suno, jo shabd bola ja raha hai wahi sunehra chamkega. Neeche Hindi tarjuma English aksharon me hamesha saath.']]
     .map(function(c){
       return '<article class="learn-card"><span class="ic">'+icon(c[0],22)+'</span><h3>'+c[1]+'</h3><p>'+c[2]+'</p></article>';
@@ -1805,6 +2529,7 @@ function renderHome(){
   refreshMusicButtons(); refreshPlayerUI();
   renderSurahGrid();
   loadDaily();
+  bindFeatures();
   bindSearch();
   if(state.search) runSearch(state.search);
 }
@@ -1815,8 +2540,16 @@ function renderDailyVerse(verse, meta){
   if(pill && meta) pill.textContent = meta.name+' · '+dailyState.surah+':'+dailyState.ayah;
   var b = document.getElementById('daily-body');
   if(!b) return;
+  var dailyScene = sceneForVerse(verse, dailyState.surah);
+  var dailyMeta = SCENE_META[dailyScene.category];
   b.innerHTML =
-    '<div style="margin-top:.75rem">'+wordsHtml(verse,{surah:dailyState.surah,animate:true,hlKey:'demo',
+    '<button type="button" class="scene-strip" style="margin-top:.75rem" data-manzar="'+dailyState.surah+':'+dailyState.ayah+'" '+
+      'aria-label="Aaj ki ayat ka manzar video: '+esc(dailyMeta.hi)+'. Manzar mein utarne ke liye tap karo">'+
+      sceneVideoHtml(dailyScene.category, dailyState.surah*1000+dailyState.ayah, null, dailyScene.variant)+
+      '<span class="shade"></span><span class="cap"><span class="scene-chip glass">'+
+      '<span class="dot" style="background:'+dailyMeta.grad+'">'+icon('sparkle',13)+'</span>'+esc(dailyMeta.hi)+'</span>'+
+      '<span style="flex:1"></span><span class="manzar-open glass-soft">'+icon('eye',13)+'Manzar mein utro</span></span></button>'+
+    '<div>'+wordsHtml(verse,{surah:dailyState.surah,animate:true,hlKey:'demo',
       scale:Math.max(state.settings.fontScale,1.05)})+'</div>'+
     (verse.hindi && state.settings.showHindi ? '<p class="daily-hindi" style="margin-top:.75rem">'+esc(verse.hindi)+'</p>' : '')+
     '<p class="daily-hint">Kisi shabd par tap karo — shabd-dar-shabd seekho, ya manzar mein utro</p>'+
@@ -1835,6 +2568,7 @@ function renderDailyVerse(verse, meta){
   document.getElementById('daily-manzar').addEventListener('click', function(){
     openManzar(dailyState.surah, dailyState.ayah);
   });
+  observeSceneVideos(b);
   startDailyCycle();
   refreshPlayerUI();
 }
@@ -2220,7 +2954,7 @@ function renderVerses(surahId, data){
   '</aside><div class="verse-list">';
 
   data.verses.forEach(function(verse){
-    var scene = sceneForVerse(verse);
+    var scene = sceneForVerse(verse, surahId);
     var sceneMeta = SCENE_META[scene.category];
     var marked = !!state.bookmarks[surahId+':'+verse.n];
     html += '<article class="verse-card verse-in'+(verse.n===state.selectedAyah?' selected':'')+'" data-ayah="'+verse.n+'" aria-label="Ayah '+verse.n+'">'+
@@ -2231,19 +2965,16 @@ function renderVerses(surahId, data){
         'aria-label="Ayah '+verse.n+(marked?' bookmark hatao':' bookmark karo')+'">'+icon('bookmark',18)+'</button>'+
       '<button type="button" class="mini-btn play" data-verse-play="'+surahId+':'+verse.n+'" data-play-btn="v'+surahId+':'+verse.n+'" data-icon-size="18" '+
         'aria-label="Ayah '+verse.n+' ki tilawat suno">'+icon('play',18)+'</button></div>';
-    if(s.showAnimations && scene.confident){
+    if(s.showAnimations){
       html += '<button type="button" class="scene-strip" data-manzar="'+surahId+':'+verse.n+'" '+
         'aria-label="Ayah '+verse.n+' ka manzar: '+esc(sceneMeta.hi)+'. Manzar mein utarne ke liye tap karo">'+
-        '<canvas data-scene="'+scene.category+'" data-seed="'+(surahId*1000+verse.n)+'"></canvas>'+
+        sceneVideoHtml(scene.category, surahId*1000+verse.n, null, scene.variant)+
         '<span class="shade"></span><span class="cap">'+
         '<span class="scene-chip glass"><span class="dot" style="background:'+sceneMeta.grad+'">'+icon('sparkle',13)+'</span>'+
         '<span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(sceneMeta.hi)+
         (scene.matched ? ' <span class="matched">— “'+esc(scene.matched)+'”</span>' : '')+'</span></span>'+
         '<span style="flex:1"></span><span class="manzar-open glass-soft">'+icon('eye',13)+'Manzar mein utro</span>'+
         '</span></button>';
-    } else if(s.showAnimations){
-      html += '<button type="button" class="manzar-btn" data-manzar="'+surahId+':'+verse.n+'" aria-label="Ayah '+verse.n+' ke manzar mein utro">'+
-        icon('eye',17)+'<span class="grow">Is ayat ke manzar mein utro</span>'+icon('chevR',16)+'</button>';
     }
     html += wordsHtml(verse,{surah:surahId,hlKey:'v'+surahId+':'+verse.n});
     if((s.showHindi && verse.hindi) || (s.showEnglish && verse.english)){
@@ -2257,10 +2988,7 @@ function renderVerses(surahId, data){
   var body = document.getElementById('reader-body');
   if(!body) return;
   body.innerHTML = html;
-  body.querySelectorAll('canvas[data-scene]').forEach(function(c){
-    registerScene(c, c.getAttribute('data-scene'), +c.getAttribute('data-seed'));
-  });
-  startSceneLoop();
+  observeSceneVideos(body);
   var playAll = document.getElementById('play-all');
   if(playAll) playAll.addEventListener('click', function(){
     var first = data.verses[0];
@@ -2320,13 +3048,13 @@ function openManzar(surahId, ayahNo){
   function show(data){
     var verse = data.verses.find(function(v){ return v.n === ayahNo; });
     if(!verse) return;
-    var scene = sceneForVerse(verse);
+    var scene = sceneForVerse(verse, surahId);
     var meta = SCENE_META[scene.category];
     overlayState = {type:'manzar', surah:surahId, ayah:ayahNo, data:data};
     document.body.style.overflow = 'hidden';
     document.getElementById('overlay-root').innerHTML =
     '<div class="overlay scene-fade" role="dialog" aria-label="Ayat ka manzar">'+
-      '<canvas class="bg" id="manzar-canvas"></canvas><div class="shade"></div>'+
+      sceneVideoHtml(scene.category, surahId*1000+ayahNo, 'bg', scene.variant)+'<div class="shade"></div>'+
       '<div class="overlay-in"><div class="overlay-top">'+
         '<span class="scene-chip glass"><span class="dot" style="background:'+meta.grad+'">'+icon('sparkle',13)+'</span>'+esc(meta.hi)+'</span>'+
         '<span class="pill-gold">'+esc(data.meta.name)+' · '+surahId+':'+ayahNo+'</span><span class="sp"></span>'+
@@ -2338,7 +3066,7 @@ function openManzar(surahId, ayahNo){
         (verse.hindi ? '<p class="daily-hindi" style="margin-top:.9rem;text-align:center">'+esc(verse.hindi)+'</p>' : '')+
       '</div>'+
       '<p class="narration">'+esc(meta.say)+'</p>'+
-      '<p style="text-align:center;font-size:.72rem;color:rgba(209,250,229,.55);margin:.6rem 0 0">Ye manzar ayat ke matlab ki tasveer-kashi hai — unseen cheezon ki asal tasveer nahi.</p>'+
+      '<p style="text-align:center;font-size:.72rem;color:rgba(209,250,229,.55);margin:.6rem 0 0">Ye video ayat ke matlab se milta-julta nature manzar hai — unseen cheezon ki asal tasveer nahi.</p>'+
       '</div>'+
       '<div class="overlay-cta">'+
         '<button type="button" class="btn-ghost" id="ov-prev" '+((ayahNo<=1||data.fallbackOnly)?'disabled style="opacity:.4"':'')+'>'+icon('chevL',17)+'Pichhli ayah</button>'+
@@ -2346,9 +3074,8 @@ function openManzar(surahId, ayahNo){
         '<button type="button" class="btn-ghost" id="ov-learn">'+icon('grad',17)+'Shabd-dar-shabd</button>'+
         '<button type="button" class="btn-ghost" id="ov-next" '+((ayahNo>=data.verses.length||data.fallbackOnly)?'disabled style="opacity:.4"':'')+'>Agli ayah '+icon('chevR',17)+'</button>'+
       '</div></div></div>';
-    var canvas = document.getElementById('manzar-canvas');
-    registerScene(canvas, scene.category, surahId*1000+ayahNo);
-    startSceneLoop(); refreshMusicButtons(); refreshPlayerUI();
+    observeSceneVideos(document.getElementById('overlay-root'));
+    refreshMusicButtons(); refreshPlayerUI();
     document.getElementById('ov-close').addEventListener('click', closeOverlay);
     document.getElementById('ov-play').addEventListener('click', function(){
       if(Player.key === 'manzar') Player.toggle();
@@ -2369,7 +3096,7 @@ function openLearn(surahId, ayahNo, startWord){
     var verse = data.verses.find(function(v){ return v.n === ayahNo; });
     if(!verse || !verse.words.length) return;
     var idx = Math.min(Math.max(0, startWord||0), verse.words.length-1);
-    var scene = sceneForVerse(verse);
+    var scene = sceneForVerse(verse, surahId);
     var meta = SCENE_META[scene.category];
     overlayState = {type:'learn', surah:surahId, ayah:ayahNo, idx:idx, data:data};
     document.body.style.overflow = 'hidden';
@@ -2377,7 +3104,7 @@ function openLearn(surahId, ayahNo, startWord){
       var word = verse.words[idx];
       document.getElementById('overlay-root').innerHTML =
       '<div class="overlay scene-fade" role="dialog" aria-label="Shabd-dar-shabd seekho">'+
-        '<canvas class="bg" id="learn-canvas"></canvas><div class="shade"></div>'+
+        sceneVideoHtml(scene.category, surahId*1000+ayahNo, 'bg', scene.variant)+'<div class="shade"></div>'+
         '<div class="overlay-in"><div class="overlay-top">'+
           '<span class="pill-gold">'+esc(data.meta.name)+' · '+surahId+':'+ayahNo+'</span>'+
           '<span class="scene-chip glass"><span class="dot" style="background:'+meta.grad+'">'+icon('sparkle',13)+'</span>'+esc(meta.hi)+'</span>'+
@@ -2410,8 +3137,8 @@ function openLearn(surahId, ayahNo, startWord){
               ? '<button type="button" class="btn-gold" id="ln-next-ayah">Agli ayah '+icon('arrowR',17)+'</button>'
               : '<button type="button" class="btn-gold" id="ln-done">Khatam '+icon('arrowR',17)+'</button>'))+
         '</div></div></div>';
-      registerScene(document.getElementById('learn-canvas'), scene.category, surahId*1000+ayahNo);
-      startSceneLoop(); refreshMusicButtons();
+      observeSceneVideos(document.getElementById('overlay-root'));
+      refreshMusicButtons();
       document.getElementById('ov-close').addEventListener('click', closeOverlay);
       document.getElementById('ln-play').addEventListener('click', function(){ playWord(word); });
       document.getElementById('ln-manzar').addEventListener('click', function(){ openManzar(surahId, ayahNo); });
@@ -2436,7 +3163,7 @@ function openSettings(){
     ['showTranslit','Roman me padhna (transliteration)'],
     ['showHindi','Ayah ka Hindi tarjuma (English aksharon me)'],
     ['showEnglish','Ayah ka English tarjuma'],
-    ['showAnimations','Ayat ke matlab se poora mila manzar animation']
+    ['showAnimations','Har ayat ke saath uske manzar ka nature video']
   ];
   document.getElementById('overlay-root').innerHTML =
   '<div class="sheet-wrap" role="dialog" aria-label="Settings">'+
@@ -2596,7 +3323,6 @@ loadSurahs().then(function(){
     if(state.search) runSearch(state.search);
   }
 }).catch(function(){ /* baked fehrist pehle se screen par hai */ });
-startSceneLoop();
 </script>
 </body>
 </html>
